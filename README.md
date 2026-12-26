@@ -4,7 +4,7 @@
 
 **Your Tesla in 3D on the Home Assistant dashboard, plugged into the charger it is really using.**
 
-[![HACS Custom](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Marketplace and HACS](https://img.shields.io/badge/Marketplace%20%2F%20HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](#install)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Validate](https://img.shields.io/github/actions/workflow/status/emanueletech/tesla-charging-3d-card/validate.yml?branch=main&label=validate&logo=githubactions&logoColor=white)](https://github.com/emanueletech/tesla-charging-3d-card/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/tag/emanueletech/tesla-charging-3d-card?label=version&color=9b7bff)](https://github.com/emanueletech/tesla-charging-3d-card/releases)
@@ -36,12 +36,14 @@ The car is a Model Y (2025) with European charge port and connectors (CCS2 and T
 
 ## Install
 
-1. Press **Open in HACS** above, or go to HACS → ⋮ → **Custom repositories**, add `https://github.com/emanueletech/tesla-charging-3d-card` and pick the category **Dashboard**.
+1. Press the button above. Or, by hand:
+   - Home Assistant 2026.11 or later: **Settings** → **Marketplace** → **Add from link**, and paste `https://github.com/emanueletech/tesla-charging-3d-card`.
+   - Earlier versions: HACS → ⋮ → **Custom repositories**, add the same address and pick the category **Dashboard**.
 2. Install **Tesla Charging 3D** and reload the browser.
 3. Edit a dashboard, **Add card**, and search for *Tesla Charging 3D*.
 
 <details>
-<summary>Without HACS</summary>
+<summary>Without the Marketplace or HACS</summary>
 <br>
 
 Copy the three files in [`dist`](dist) to `<config>/www/tesla-charging-3d-card/`, then add `/local/tesla-charging-3d-card/tesla-charging-3d-card.js` as a **JavaScript module** in Settings → Dashboards → ⋮ → Resources. The three files must stay in the same folder.

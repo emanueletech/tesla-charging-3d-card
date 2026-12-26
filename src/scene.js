@@ -14,7 +14,7 @@ const CHARGER_POSITION = [3.45, 0, 0.72];
 const CHARGER_TURN = -0.42;
 const VIEWS = {
   parked: { from: [-4.7, 1.35, 4.5], at: [0, 0.62, 0], size: [5.0, 1.9] },
-  charging: { from: [3.5, 2.05, 7.4], at: [1.05, 0.93, 0.3], size: [6.3, 2.5] },
+  charging: { from: [3.5, 2.05, 7.4], at: [1.05, 0.88, 0.3], size: [6.3, 2.85] },
 };
 const FOV = 26;
 
