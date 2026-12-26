@@ -1,0 +1,30 @@
+name: Something does not work
+description: The card does not load, shows the wrong charger or the wrong figures
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration (YAML)
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: Tesla integration
+      placeholder: Tesla Fleet, Teslemetry, Tessie, TeslaMate…
+  - type: input
+    id: versions
+    attributes:
+      label: Card version, Home Assistant version, browser or app
+  - type: textarea
+    id: states
+    attributes:
+      label: States while charging
+      description: Charging state, power and fast charger type, from Developer tools → States. Leave out your location and plate.

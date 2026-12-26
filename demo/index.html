@@ -3,7 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>tesla-charging-3d-card demo</title>
+    <title>Tesla Charging 3D for Home Assistant: live demo</title>
+    <meta
+      name="description"
+      content="Try the Tesla Charging 3D card for Home Assistant: pick a charger and a paint colour."
+    />
+    <meta property="og:title" content="Tesla Charging 3D for Home Assistant" />
+    <meta property="og:description" content="Pick a charger and a paint colour, drag to turn the car." />
+    <meta
+      property="og:image"
+      content="https://emanueletech.github.io/tesla-charging-3d-card/docs/images/social.jpg"
+    />
+    <link rel="icon" href="data:," />
     <style>
       body {
         margin: 0;
@@ -14,46 +25,92 @@
           16px/1.5 system-ui,
           sans-serif;
       }
-      #card {
-        max-width: 760px;
-        margin: 0 auto 16px;
+      header,
+      #card,
+      form,
+      footer {
+        max-width: 880px;
+        margin: 0 auto 20px;
+      }
+      h1 {
+        margin: 16px 0 4px;
+        font-size: 32px;
+        line-height: 1.15;
+      }
+      p {
+        margin: 0;
+        color: #b4bac4;
+      }
+      a {
+        color: #ff8a90;
       }
       ha-card {
         border-radius: 14px;
       }
       form {
-        max-width: 760px;
-        margin: 0 auto;
         display: flex;
         flex-wrap: wrap;
-        gap: 12px 20px;
+        gap: 16px 24px;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        font-size: 14px;
+        color: #b4bac4;
+      }
+      select,
+      input {
+        height: 44px;
+        min-width: 150px;
+        padding: 0 10px;
+        border: 1px solid #44474e;
+        border-radius: 8px;
+        background: #1d1e21;
+        color: #eceef2;
+        font: inherit;
+        font-size: 16px;
+      }
+      input {
+        padding: 4px;
+      }
+      footer {
+        font-size: 14px;
+        color: #a0a6b1;
       }
     </style>
   </head>
   <body>
+    <header>
+      <h1>Tesla Charging 3D</h1>
+      <p>
+        A card for Home Assistant, here with made-up values. Drag to turn the car.
+        <a href="https://github.com/emanueletech/tesla-charging-3d-card">Get it on GitHub</a>
+      </p>
+    </header>
     <div id="card"></div>
     <form id="options">
       <label
         >Charger
         <select name="charger">
-          <option>supercharger_v4</option>
-          <option>supercharger_v3</option>
-          <option>supercharger_v2</option>
-          <option>wall_connector</option>
-          <option>mobile_connector</option>
-          <option>third_party</option>
+          <option value="supercharger_v4">Supercharger V4</option>
+          <option value="supercharger_v3">Supercharger V3</option>
+          <option value="supercharger_v2">Supercharger V2</option>
+          <option value="wall_connector">Wall Connector</option>
+          <option value="mobile_connector">Mobile Connector</option>
+          <option value="third_party">Third-party charger</option>
         </select></label
       >
       <label
         >State
         <select name="state">
-          <option>charging</option>
-          <option>complete</option>
-          <option>disconnected</option>
+          <option value="charging">Charging</option>
+          <option value="complete">Charge complete</option>
+          <option value="disconnected">Not plugged in</option>
         </select></label
       >
       <label>Paint <input type="color" name="paint" value="#3c3f43" /></label>
     </form>
+    <footer>Independent project, not affiliated with Tesla, Inc.</footer>
     <script type="module">
       // A tiny stand-in for Home Assistant, with made-up values.
       const power = {
@@ -85,6 +142,7 @@
       };
       const config = () => ({
         name: 'Model Y',
+        height: 420,
         charger: read().charger,
         always_show_charger: false,
         paint: touched

@@ -6,11 +6,16 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Validate](https://img.shields.io/github/actions/workflow/status/emanueletech/tesla-charging-3d-card/validate.yml?branch=main&label=validate&logo=githubactions&logoColor=white)](https://github.com/emanueletech/tesla-charging-3d-card/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/emanueletech/tesla-charging-3d-card?color=9b7bff)](https://github.com/emanueletech/tesla-charging-3d-card/releases)
 [![License MIT](https://img.shields.io/badge/license-MIT-43d17a)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/emanueletech/tesla-charging-3d-card?color=ffb347&style=flat)](https://github.com/emanueletech/tesla-charging-3d-card/stargazers)
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=emanueletech&repository=tesla-charging-3d-card&category=plugin)
 
-<img src="docs/images/supercharger-v4.jpg" alt="Card showing a Model Y charging at a Supercharger V4, with battery, power, energy added and time left" width="760">
+**[Try the live demo](https://emanueletech.github.io/tesla-charging-3d-card/demo/)** · [Install](#install) · [Set it up](#set-it-up) · [Options](#options)
+
+<img src="docs/images/demo.webp" alt="The charge port opens and light runs along the cable, first at a Supercharger V4, then at a Wall Connector, a third-party charger and a Supercharger V3" width="760">
 
 </div>
 
@@ -137,7 +142,7 @@ All of these are in the visual editor too.
 | `entities` | from the car | Entities chosen by hand, see above |
 | `model_url` | | Your own `.glb`, with the same node and material names as [`dist/car.glb`](dist) |
 
-The card speaks English and Italian, following the language of your Home Assistant profile.
+The card speaks English and Italian, following the language of your Home Assistant profile. Other languages are welcome: they are one block of text in [`src/i18n.js`](src/i18n.js).
 
 ## Good to know
 
