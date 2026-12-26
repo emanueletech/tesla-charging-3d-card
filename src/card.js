@@ -16,7 +16,9 @@ ha-card{position:relative;overflow:hidden;background:#18181a;color:#eceef2;--acc
 .name{font-size:20px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}
 .status{color:#b4bac4;font-size:14px;line-height:1.45}
 .charging .status{color:var(--accent)}
-.note{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#b4bac4;pointer-events:none}
+.note{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#d5d9e0;pointer-events:none;z-index:1}
+.note.solid{background:rgba(24,24,26,.82)}
+.note:empty{display:none}
 .bar{position:relative;height:4px;background:#34363b}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);transition:width .6s}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#eceef2}
@@ -189,6 +191,7 @@ class TeslaCharging3dCard extends HTMLElement {
 
   showNote() {
     const t = strings(this._hass);
+    this.el.note.classList.toggle('solid', Boolean(this.message));
     this.el.note.textContent =
       this.message || (this.failed ? t.failed : this.scene?.ready ? '' : `${t.loading}…`);
   }

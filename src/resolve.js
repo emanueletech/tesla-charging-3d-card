@@ -98,8 +98,8 @@ export function parseCharger(text, version = 'v4') {
   if (CHARGER_TYPES.includes(value)) return value;
   if (/super|^v[234]$/.test(value)) return `supercharger_${value.match(/v([234])/)?.[0] ?? version}`;
   if (/wall/.test(value)) return 'wall_connector';
-  if (/mobile|portable|umc/.test(value)) return 'mobile_connector';
-  if (/third|other|public|ccs|chademo/.test(value)) return 'third_party';
+  if (/mobile|portable|umc|carichino/.test(value)) return 'mobile_connector';
+  if (/third|other|public|ccs|chademo|colonnina/.test(value)) return 'third_party';
   return undefined;
 }
 

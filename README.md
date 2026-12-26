@@ -58,19 +58,19 @@ type: custom:tesla-charging-3d-card
 
 Some of the sensors it reads can be disabled in those integrations. If a figure is missing, look for it among the disabled entities of the car and enable it.
 
-With any other integration (TeslaMate, Tesla Custom, your own templates) list the entities. Only the charging state is really needed:
+With any other integration (TeslaMate over MQTT, Tesla Custom, your own templates) list the entities. Only the charging state is really needed. The names below are typical of TeslaMate, use yours:
 
 ```yaml
 type: custom:tesla-charging-3d-card
 name: Model Y
 entities:
   charging_state: sensor.tesla_charging_state
-  battery: sensor.tesla_battery_level
+  battery: sensor.tesla_battery
   power: sensor.tesla_charger_power
-  energy_added: sensor.tesla_charge_energy_added
-  time_to_full: sensor.tesla_time_to_full_charge
-  charge_limit: number.tesla_charge_limit
-  location: device_tracker.tesla_location
+  energy_added: sensor.tesla_energy_added
+  time_to_full: sensor.tesla_charging_time_remaining
+  charge_limit: sensor.tesla_charge_limit
+  location: device_tracker.tesla
 ```
 
 ### Choosing the charger
@@ -104,9 +104,9 @@ template:
       - name: Tesla charger
         state: >
           {% set power = states('sensor.tesla_charger_power') | float(0) %}
-          {% if is_state('device_tracker.tesla_location', 'home') %}
+          {% if is_state('device_tracker.tesla', 'home') %}
             Wall Connector
-          {% elif is_state('device_tracker.tesla_location', 'My usual Supercharger') %}
+          {% elif is_state('device_tracker.tesla', 'My usual Supercharger') %}
             Supercharger V4
           {% elif power > 25 %}
             Third-party

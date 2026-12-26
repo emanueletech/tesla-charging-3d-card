@@ -67,6 +67,8 @@ test('an entity can name the charger', () => {
   assert.equal(detect({}, { custom: 'Supercharger V3', atHome: true }), 'supercharger_v3');
   assert.equal(detect({}, { custom: 'none', atHome: true }), 'wall_connector');
   assert.equal(parseCharger('Wall Connector'), 'wall_connector');
+  assert.equal(parseCharger('Colonnina'), 'third_party');
+  assert.equal(parseCharger('Nessuno'), undefined);
   assert.equal(parseCharger('Supercharger', 'v2'), 'supercharger_v2');
 });
 
