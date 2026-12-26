@@ -7,7 +7,7 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Validate](https://img.shields.io/github/actions/workflow/status/emanueletech/tesla-charging-3d-card/validate.yml?branch=main&label=validate&logo=githubactions&logoColor=white)](https://github.com/emanueletech/tesla-charging-3d-card/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/github/v/release/emanueletech/tesla-charging-3d-card?color=9b7bff)](https://github.com/emanueletech/tesla-charging-3d-card/releases)
+[![Release](https://img.shields.io/github/v/tag/emanueletech/tesla-charging-3d-card?label=version&color=9b7bff)](https://github.com/emanueletech/tesla-charging-3d-card/releases)
 [![License MIT](https://img.shields.io/badge/license-MIT-43d17a)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/emanueletech/tesla-charging-3d-card?color=ffb347&style=flat)](https://github.com/emanueletech/tesla-charging-3d-card/stargazers)
 
