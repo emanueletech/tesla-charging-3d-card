@@ -1,0 +1,163 @@
+<div align="center">
+
+# Tesla Charging 3D
+
+**Your Tesla in 3D on the Home Assistant dashboard, plugged into the charger it is really using.**
+
+[![HACS Custom](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![License MIT](https://img.shields.io/badge/license-MIT-43d17a)](LICENSE)
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=emanueletech&repository=tesla-charging-3d-card&category=plugin)
+
+<img src="docs/images/supercharger-v4.jpg" alt="Card showing a Model Y charging at a Supercharger V4, with battery, power, energy added and time left" width="760">
+
+</div>
+
+## What it does
+
+- When you plug in, the charge port door opens, the right connector goes in and light runs along the cable.
+- It draws the charger you are at: **Supercharger V4, V3 or V2, Wall Connector, Mobile Connector, or a third-party charger**. The card can work it out, or you can choose it yourself.
+- Not plugged in, it shows the car on its own. Drag to turn it, double-tap to go back.
+- Battery, power, energy added, time left and charge limit sit under the car.
+- Paint colour and number plate are yours to set.
+- Everything runs in your browser from files on your Home Assistant. The card makes no calls to outside services.
+
+<div align="center">
+<img src="docs/images/chargers.jpg" alt="The same car at a Supercharger V3, a Wall Connector, a Mobile Connector and a third-party charger" width="760">
+</div>
+
+The car is a Model Y (2025) with European charge port and connectors (CCS2 and Type 2).
+
+## Install
+
+1. Press **Open in HACS** above, or go to HACS → ⋮ → **Custom repositories**, add `https://github.com/emanueletech/tesla-charging-3d-card` and pick the category **Dashboard**.
+2. Install **Tesla Charging 3D** and reload the browser.
+3. Edit a dashboard, **Add card**, and search for *Tesla Charging 3D*.
+
+<details>
+<summary>Without HACS</summary>
+<br>
+
+Copy the three files in [`dist`](dist) to `<config>/www/tesla-charging-3d-card/`, then add `/local/tesla-charging-3d-card/tesla-charging-3d-card.js` as a **JavaScript module** in Settings → Dashboards → ⋮ → Resources. The three files must stay in the same folder.
+
+</details>
+
+## Set it up
+
+With [Tesla Fleet](https://www.home-assistant.io/integrations/tesla_fleet/), [Teslemetry](https://www.home-assistant.io/integrations/teslemetry/) or [Tessie](https://www.home-assistant.io/integrations/tessie/) the card finds your car by itself:
+
+```yaml
+type: custom:tesla-charging-3d-card
+```
+
+Some of the sensors it reads can be disabled in those integrations. If a figure is missing, look for it among the disabled entities of the car and enable it.
+
+With any other integration (TeslaMate, Tesla Custom, your own templates) list the entities. Only the charging state is really needed:
+
+```yaml
+type: custom:tesla-charging-3d-card
+name: Model Y
+entities:
+  charging_state: sensor.tesla_charging_state
+  battery: sensor.tesla_battery_level
+  power: sensor.tesla_charger_power
+  energy_added: sensor.tesla_charge_energy_added
+  time_to_full: sensor.tesla_time_to_full_charge
+  charge_limit: number.tesla_charge_limit
+  location: device_tracker.tesla_location
+```
+
+### Choosing the charger
+
+Set `charger` to always show the same one:
+
+```yaml
+type: custom:tesla-charging-3d-card
+charger: supercharger_v3
+```
+
+With `charger: auto` the card decides in this order:
+
+1. The state of `charger_entity`, if you set one. Any text such as `Supercharger V3`, `Wall Connector` or `Third-party` works.
+2. The fast charger type reported by the car.
+3. Above 25 kW, a fast charger: `fast_charger` says which kind to draw.
+4. At home, `home_charger`. Elsewhere, `ac_charger`.
+
+Two things the car does not tell Home Assistant:
+
+- **V4, V3 or V2.** The card draws the version in `supercharger_version`. Set it to the one you use most.
+- **Tesla or not, on CCS.** European Superchargers and third-party stations can report the same plug type. If that matters to you, make a template sensor that knows your usual stations and pass it as `charger_entity`.
+
+<details>
+<summary>Example of a sensor for <code>charger_entity</code></summary>
+<br>
+
+```yaml
+template:
+  - sensor:
+      - name: Tesla charger
+        state: >
+          {% set power = states('sensor.tesla_charger_power') | float(0) %}
+          {% if is_state('device_tracker.tesla_location', 'home') %}
+            Wall Connector
+          {% elif is_state('device_tracker.tesla_location', 'My usual Supercharger') %}
+            Supercharger V4
+          {% elif power > 25 %}
+            Third-party
+          {% else %}
+            unknown
+          {% endif %}
+```
+
+`My usual Supercharger` is a zone created in Settings → Areas & zones.
+
+</details>
+
+### Options
+
+All of these are in the visual editor too.
+
+| Option | Default | What it does |
+|---|---|---|
+| `name` | name of the car | Title of the card |
+| `device` | first car found | The car, when you have more than one |
+| `charger` | `auto` | `auto`, `supercharger_v4`, `supercharger_v3`, `supercharger_v2`, `wall_connector`, `mobile_connector`, `third_party` |
+| `supercharger_version` | `v4` | Version drawn when the charger is a Supercharger: `v4`, `v3`, `v2` |
+| `home_charger` | `wall_connector` | Charger drawn at home: `wall_connector`, `mobile_connector`, `third_party` |
+| `fast_charger` | `supercharger` | Fast charger of unknown brand: `supercharger`, `third_party` |
+| `ac_charger` | `third_party` | Slow charger away from home |
+| `charger_entity` | | Entity whose state names the charger |
+| `always_show_charger` | `false` | Keep the chosen charger next to the car when it is not plugged in |
+| `paint` | dark grey | Paint colour as `[r, g, b]` |
+| `plate` | blank | Text on the number plates |
+| `height` | `320` | Height of the 3D view in pixels |
+| `show_stats` | `true` | Figures under the car |
+| `zoom` | `false` | Zoom with the wheel or two fingers |
+| `entities` | from the car | Entities chosen by hand, see above |
+| `model_url` | | Your own `.glb`, with the same node and material names as [`dist/car.glb`](dist) |
+
+The card speaks English and Italian, following the language of your Home Assistant profile.
+
+## Good to know
+
+- The first load fetches about 2.7 MB, then the browser keeps it. The 3D part is only loaded on dashboards that contain the card.
+- The view stops drawing when nothing moves and when it is off screen. With *reduce motion* turned on in the system, it skips the animations.
+- It needs WebGL 2. Very old wall tablets may struggle.
+
+## Development
+
+```bash
+npm install
+npm test
+npm run dev     # rebuilds on change and serves the demo page with made-up values
+npm run build   # writes dist/
+```
+
+`src/resolve.js` decides what to show, `src/card.js` is the card and its editor, `src/scene.js` the 3D view, `src/chargers.js` and `src/port.js` the geometry, all generated in code.
+
+## License
+
+[MIT](LICENSE) for the code and for the 3D models, all made for this project. It bundles [three.js](https://threejs.org), see [NOTICE.md](NOTICE.md).
+
+This is an independent project, not affiliated with or endorsed by Tesla, Inc. Tesla, Model Y, Supercharger and Wall Connector are trademarks of Tesla, Inc., used here only to say what the card shows.
