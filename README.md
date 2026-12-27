@@ -15,7 +15,7 @@
 
 **[Try the live demo](https://emanueletech.github.io/tesla-charging-3d-card/demo/)** · [Install](#install) · [Set it up](#set-it-up) · [Options](#options)
 
-<img src="docs/images/demo.webp" alt="The charge port opens and light runs along the cable, first at a Supercharger V4, then at a Wall Connector, a third-party charger and a Supercharger V3" width="760">
+<img src="docs/images/demo.webp" alt="The charge port opens and light runs along the cable: a red Model Y at a Supercharger V4, a white Model 3 at a Wall Connector, a grey Model Y at a third-party charger and a blue Model 3 at a Supercharger V3" width="760">
 
 </div>
 
@@ -26,18 +26,37 @@
 - It draws the charger you are at: **Supercharger V4, V3 or V2, Wall Connector, Mobile Connector, or a third-party charger**. The card can work it out, or you can choose it yourself.
 - Not plugged in, it shows the car on its own. Drag to turn it, double-tap to go back.
 - Battery, power, energy added, time left and charge limit sit under the car.
-- Paint colour and number plate are yours to set.
+- Paint colour, number plate and its country code are yours to set.
 - Everything runs in your browser from files on your Home Assistant. The card makes no calls to outside services.
 
-<div align="center">
-<img src="docs/images/chargers.jpg" alt="The same car at a Supercharger V3, a Wall Connector, a Mobile Connector and a third-party charger" width="760">
-</div>
+### Six cars
 
 <div align="center">
-<img src="docs/images/cars.jpg" alt="The six cars you can choose: Model Y (2025) in the top row and Model 3 (2024) below, each as Standard, Premium and Performance" width="760">
+<img src="docs/images/cars.jpg" alt="The six cars you can choose, each in its own colour: Model Y (2025) in the top row and Model 3 (2024) below, as Standard, Premium and Performance" width="760">
 </div>
 
 Each version has its own body parts, lights and standard wheels. All of them have the European charge port and connectors (CCS2 and Type 2).
+
+### Six chargers
+
+<div align="center">
+<img src="docs/images/chargers.jpg" alt="The cars at a Supercharger V4, V3 and V2, a Wall Connector, a Mobile Connector and a third-party charger" width="760">
+</div>
+
+### Your colour, your plate
+
+<div align="center">
+<img src="docs/images/plates.jpg" alt="Rear view of a red Model Y Performance and a blue Model 3 Premium, with a custom text on the number plate" width="760">
+</div>
+
+Set them in the card editor, or in YAML:
+
+```yaml
+type: custom:tesla-charging-3d-card
+paint: [165, 18, 27]
+plate: MODEL Y
+plate_country: I
+```
 
 ## Install
 
@@ -158,7 +177,7 @@ The card speaks English and Italian, following the language of your Home Assista
 
 ## Good to know
 
-- The first load fetches 2 to 3 MB, then the browser keeps it. The 3D part is only loaded on dashboards that contain the card.
+- The first load fetches 2.5 to 4 MB, depending on the car, then the browser keeps it. The 3D part is only loaded on dashboards that contain the card.
 - The view stops drawing when nothing moves and when it is off screen. With *reduce motion* turned on in the system, it skips the animations.
 - It needs WebGL 2. Very old wall tablets may struggle.
 
