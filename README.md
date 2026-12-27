@@ -51,7 +51,7 @@ Each version has its own body parts, lights and standard wheels. All of them hav
 <summary>Without the Marketplace or HACS</summary>
 <br>
 
-Copy the four files in [`dist`](dist) to `<config>/www/tesla-charging-3d-card/`, then add `/local/tesla-charging-3d-card/tesla-charging-3d-card.js` as a **JavaScript module** in Settings → Dashboards → ⋮ → Resources. The four files must stay in the same folder.
+Copy all the files in [`dist`](dist) to `<config>/www/tesla-charging-3d-card/`, then add `/local/tesla-charging-3d-card/tesla-charging-3d-card.js` as a **JavaScript module** in Settings → Dashboards → ⋮ → Resources. The files must stay in the same folder.
 
 </details>
 
