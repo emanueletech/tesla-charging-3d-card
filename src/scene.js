@@ -17,6 +17,7 @@ const VIEWS = {
   charging: { from: [3.5, 2.05, 7.4], at: [1.05, 0.88, 0.3], size: [6.3, 2.85] },
 };
 const FOV = 26;
+const PLATE_WIDTHS = { car_plate_front: 0.36, car_plate_rear: 0.52 };
 
 const modelCache = new Map();
 function loadModel(url) {
@@ -40,21 +41,39 @@ function canvasTexture(width, height, draw) {
   return texture;
 }
 
-/* European plate, blank unless the owner writes something on it */
-function plateTexture(text, width) {
+const EU_COUNTRIES = 'A B BG CY CZ D DK E EST F FIN GR H HR I IRL L LT LV M NL P PL RO S SK SLO'.split(' ');
+
+/* European plate, blank unless the owner writes something on it. The country goes on the left blue band. */
+function plateTexture(text, country, width) {
   const h = Math.round((1024 * 0.11) / width);
   return canvasTexture(1024, h, (ctx) => {
     const band = h * 0.36;
+    // only Italy and France have the second blue band
+    const right = !country || country === 'I' || country === 'F' ? band : 0;
     ctx.fillStyle = '#f2f3f3';
     ctx.fillRect(0, 0, 1024, h);
     ctx.fillStyle = '#0b3f9c';
     ctx.fillRect(0, 0, band, h);
-    ctx.fillRect(1024 - band, 0, band, h);
-    ctx.fillStyle = '#16171a';
-    ctx.font = `700 ${h * 0.74}px "Arial Narrow",Arial,sans-serif`;
+    ctx.fillRect(1024 - right, 0, right, h);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    if (text) ctx.fillText(text, 512, h * 0.54, (1024 - 2 * band) * 0.86);
+    if (country) {
+      ctx.fillStyle = '#f6f7f7';
+      ctx.font = `700 ${h * 0.27}px Arial,sans-serif`;
+      ctx.fillText(country, band / 2, h * 0.76, band * 0.84);
+    }
+    if (EU_COUNTRIES.includes(country)) {
+      ctx.fillStyle = '#ffd633';
+      ctx.font = `${h * 0.1}px Arial,sans-serif`;
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * Math.PI) / 6;
+        ctx.fillText('★', band / 2 + Math.sin(angle) * h * 0.12, h * 0.3 - Math.cos(angle) * h * 0.12);
+      }
+    }
+    ctx.fillStyle = '#16171a';
+    ctx.font = `700 ${h * 0.74}px "Arial Narrow",Arial,sans-serif`;
+    const middle = (band + 1024 - right) / 2;
+    if (text) ctx.fillText(text, middle, h * 0.54, (1024 - band - right) * 0.86);
   });
 }
 
@@ -109,9 +128,9 @@ function flowMaterial(cable, flow, uniforms) {
 }
 
 export class ChargingScene {
-  constructor(container, { car, modelUrl, paint, plate, zoom, onFrame }) {
+  constructor(container, { car, modelUrl, paint, plate, plateCountry, zoom, onFrame }) {
     this.container = container;
-    this.options = { car, modelUrl, paint, plate };
+    this.options = { car, modelUrl, paint, plate, plateCountry };
     this.onFrame = onFrame;
     this.state = { charger: undefined, show: false, charging: false };
     this.uniforms = { flowTime: { value: 0 }, flowOn: { value: 0 }, flowLength: { value: 3 } };
@@ -236,8 +255,7 @@ export class ChargingScene {
   prepare(material) {
     const { name } = material;
     if (/glass|gloss|handle/.test(name)) material.envMapIntensity = 0.55;
-    if (name === 'car_plate_front') material.map = plateTexture(this.options.plate, 0.36);
-    if (name === 'car_plate_rear') material.map = plateTexture(this.options.plate, 0.52);
+    if (PLATE_WIDTHS[name]) material.map = this.plateMap(name);
     if (name === 'car_paint' && this.options.paint)
       material.color.setRGB(...this.options.paint, THREE.SRGBColorSpace);
     if (/wordmark|chrome|light|tail_red/.test(name)) {
@@ -245,6 +263,24 @@ export class ChargingScene {
       material.polygonOffsetFactor = material.polygonOffsetUnits = -1;
     }
     return material;
+  }
+
+  plateMap(name) {
+    const { plate, plateCountry } = this.options;
+    return plateTexture(plate, plateCountry, PLATE_WIDTHS[name]);
+  }
+
+  /** Writes on the plates without loading the car again. */
+  setPlate(plate, plateCountry) {
+    if (plate === this.options.plate && plateCountry === this.options.plateCountry) return;
+    Object.assign(this.options, { plate, plateCountry });
+    for (const name of Object.keys(PLATE_WIDTHS)) {
+      const material = this.materials?.get(name);
+      if (!material) continue;
+      material.map?.dispose();
+      material.map = this.plateMap(name);
+    }
+    this.dirty = true;
   }
 
   /** charger: one of CHARGERS; show: stand it next to the car, plugged in; charging: light in the cable. */

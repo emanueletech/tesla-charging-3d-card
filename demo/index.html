@@ -73,8 +73,20 @@
         font: inherit;
         font-size: 16px;
       }
-      input {
+      input[type='color'] {
         padding: 4px;
+      }
+      input[name='plate'] {
+        text-transform: uppercase;
+      }
+      input[name='plate_country'] {
+        min-width: 0;
+        width: 90px;
+        text-transform: uppercase;
+      }
+      input::placeholder {
+        color: #a0a6b1;
+        text-transform: none;
       }
       footer {
         font-size: 14px;
@@ -127,6 +139,19 @@
         </select></label
       >
       <label>Paint <input type="color" name="paint" value="#3c3f43" /></label>
+      <label
+        >Number plate
+        <input name="plate" maxlength="10" placeholder="Your text" autocomplete="off" spellcheck="false"
+      /></label>
+      <label
+        >Country
+        <input
+          name="plate_country"
+          maxlength="3"
+          placeholder="I, D, F…"
+          autocomplete="off"
+          spellcheck="false"
+      /></label>
     </form>
     <footer>Independent project, not affiliated with Tesla, Inc.</footer>
     <script type="module">
@@ -164,6 +189,8 @@
         trim: read().trim,
         height: 420,
         charger: read().charger,
+        plate: read().plate,
+        plate_country: read().plate_country,
         always_show_charger: false,
         paint: touched
           ? read()
@@ -190,6 +217,11 @@
         card.setConfig(config());
         card.hass = hass();
       });
+      // the plate follows the typing
+      form.addEventListener('input', (event) => {
+        if (event.target.name.startsWith('plate')) card.setConfig(config());
+      });
+      form.addEventListener('submit', (event) => event.preventDefault());
       window.card = card;
     </script>
   </body>

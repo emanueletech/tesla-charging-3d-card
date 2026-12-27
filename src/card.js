@@ -6,6 +6,7 @@ import {
   CHARGER_TYPES,
   ENTITY_ROLES,
   findVehicle,
+  plateText,
   PLATFORMS,
   resolve,
 } from './resolve.js';
@@ -79,11 +80,12 @@ class TeslaCharging3dCard extends HTMLElement {
     if (config.supercharger_version && !['v2', 'v3', 'v4'].includes(config.supercharger_version)) {
       throw new Error('supercharger_version must be v4, v3 or v2');
     }
-    const look = (c) => JSON.stringify([c?.paint, c?.plate, c?.zoom, c?.model_url]);
+    const look = (c) => JSON.stringify([c?.paint, c?.zoom, c?.model_url]);
     const restart = this.config && look(this.config) !== look(config);
     this.config = config;
     this.build();
     if (restart) this.stop();
+    else this.scene?.setPlate(...plateText(config));
     this.style.setProperty('--view-height', `${config.height ?? 320}px`);
     this.update();
     if (this.isConnected) this.start();
@@ -234,11 +236,13 @@ class TeslaCharging3dCard extends HTMLElement {
       const { ChargingScene } = await import(near('tesla-charging-3d-scene.js'));
       if (this.starting !== ticket) return;
       const { config, el } = this;
+      const [plate, plateCountry] = plateText(config);
       const scene = (this.scene = new ChargingScene(el.view, {
         car: carModel(this._hass, config),
         modelUrl: config.model_url ?? near(file),
         paint: config.paint?.map((value) => value / 255),
-        plate: config.plate,
+        plate,
+        plateCountry,
         zoom: config.zoom,
       }));
       if (this.sceneState) scene.setState(this.sceneState);
@@ -325,6 +329,7 @@ class TeslaCharging3dCardEditor extends HTMLElement {
         schema: [
           { name: 'paint', selector: { color_rgb: {} } },
           { name: 'plate', selector: { text: {} } },
+          { name: 'plate_country', selector: { text: {} } },
           {
             name: 'height',
             selector: { number: { min: 200, max: 800, step: 10, unit_of_measurement: 'px' } },

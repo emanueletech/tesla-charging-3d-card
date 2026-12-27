@@ -34,6 +34,16 @@ const isVehicle = (entity) =>
   entity.translation_key === 'charge_state_charging_state' &&
   entity.entity_id.startsWith('sensor.');
 
+/** Text and country code for the number plates. YAML may hand over a bare number. */
+export function plateText(config) {
+  const clean = (value, length) =>
+    String(value ?? '')
+      .trim()
+      .toUpperCase()
+      .slice(0, length);
+  return [clean(config?.plate, 12), clean(config?.plate_country, 3)];
+}
+
 /** Device id of the first car added by one of the supported integrations. */
 export function findVehicle(hass) {
   return Object.values(hass.entities ?? {}).find(isVehicle)?.device_id;

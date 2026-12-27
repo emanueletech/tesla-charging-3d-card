@@ -146,7 +146,8 @@ All of these are in the visual editor too.
 | `charger_entity` | | Entity whose state names the charger |
 | `always_show_charger` | `false` | Keep the chosen charger next to the car when it is not plugged in |
 | `paint` | dark grey | Paint colour as `[r, g, b]` |
-| `plate` | blank | Text on the number plates |
+| `plate` | blank | Text on the number plates, front and rear |
+| `plate_country` | blank | Country code on the blue band of the plate, such as `I`, `D` or `F` |
 | `height` | `320` | Height of the 3D view in pixels |
 | `show_stats` | `true` | Figures under the car |
 | `zoom` | `false` | Zoom with the wheel or two fingers |
@@ -157,7 +158,7 @@ The card speaks English and Italian, following the language of your Home Assista
 
 ## Good to know
 
-- The first load fetches about 2.7 MB, then the browser keeps it. The 3D part is only loaded on dashboards that contain the card.
+- The first load fetches 2 to 3 MB, then the browser keeps it. The 3D part is only loaded on dashboards that contain the card.
 - The view stops drawing when nothing moves and when it is off screen. With *reduce motion* turned on in the system, it skips the animations.
 - It needs WebGL 2. Very old wall tablets may struggle.
 

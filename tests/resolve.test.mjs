@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   carModel,
   carTrim,
+  plateText,
   detectCharger,
   findEntities,
   parseCharger,
@@ -142,4 +143,12 @@ test('the version comes from the configuration, then from the device, else it is
   assert.equal(carTrim(hass, { trim: 'standard' }), 'standard');
   assert.equal(carTrim(hass, { device: 'old' }), 'premium');
   assert.equal(carTrim(undefined, {}), 'premium');
+});
+
+test('the plate text is cleaned up, whatever the configuration holds', () => {
+  assert.deepEqual(plateText({}), ['', '']);
+  assert.deepEqual(plateText(undefined), ['', '']);
+  assert.deepEqual(plateText({ plate: ' ha 000 ha ', plate_country: 'i' }), ['HA 000 HA', 'I']);
+  assert.deepEqual(plateText({ plate: 1234, plate_country: null }), ['1234', '']);
+  assert.equal(plateText({ plate: 'A LONG TEXT ON THE PLATE' })[0].length, 12);
 });
