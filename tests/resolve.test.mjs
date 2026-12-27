@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  carModel,
   detectCharger,
   findEntities,
   parseCharger,
@@ -114,4 +115,18 @@ test('time left from timestamps and durations', () => {
   assert.equal(read('2026-01-01T09:00:00+00:00'), undefined);
   assert.equal(read('1.5', { unit_of_measurement: 'h' }), 90);
   assert.equal(read('25', { unit_of_measurement: 'min' }), 25);
+});
+
+test('the car model comes from the configuration, then from the device', () => {
+  const hass = {
+    entities: fleet({}).entities,
+    devices: { car: { model: 'Model 3' }, other: { model: 'Model Y' }, old: { model: null } },
+  };
+  assert.equal(carModel(hass, {}), 'model_3');
+  assert.equal(carModel(hass, { model: 'auto', device: 'other' }), 'model_y');
+  assert.equal(carModel(hass, { model: 'model_y' }), 'model_y');
+  assert.equal(carModel(hass, { model: 'model_3', device: 'other' }), 'model_3');
+  assert.equal(carModel(hass, { device: 'old' }), 'model_y');
+  assert.equal(carModel({ entities: {} }, {}), 'model_y');
+  assert.equal(carModel(undefined, {}), 'model_y');
 });

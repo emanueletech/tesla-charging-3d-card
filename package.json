@@ -1,6 +1,6 @@
 {
   "name": "tesla-charging-3d-card",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "3D charging card for Home Assistant: the car, the charge port and the charger you are plugged into",
   "license": "MIT",
   "type": "module",

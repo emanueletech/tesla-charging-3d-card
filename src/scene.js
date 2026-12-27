@@ -4,10 +4,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { CHARGERS, prism, roundedRect } from './chargers.js';
-import { cableEnd, mountPort } from './port.js';
+import { mountPort } from './port.js';
 
 const BACKGROUND = '#18181a';
-// The model has z up and its own origin: this centres it and puts the tyres on the floor.
+// The models have z up and share their origin: this centres them and puts the tyres on the floor.
 const CAR_OFFSET = [1.172, 0.0215, -1.766];
 // Behind the left rear wheel, turned a little towards the camera.
 const CHARGER_POSITION = [3.45, 0, 0.72];
@@ -109,9 +109,9 @@ function flowMaterial(cable, flow, uniforms) {
 }
 
 export class ChargingScene {
-  constructor(container, { modelUrl, paint, plate, zoom, onFrame }) {
+  constructor(container, { car, modelUrl, paint, plate, zoom, onFrame }) {
     this.container = container;
-    this.options = { modelUrl, paint, plate };
+    this.options = { car, modelUrl, paint, plate };
     this.onFrame = onFrame;
     this.state = { charger: undefined, show: false, charging: false };
     this.uniforms = { flowTime: { value: 0 }, flowOn: { value: 0 }, flowLength: { value: 3 } };
@@ -227,7 +227,7 @@ export class ChargingScene {
       });
       parent.add(model);
       this.car ??= model;
-      return mountPort(model.getObjectByName('car_model'));
+      return mountPort(model.getObjectByName('car_model'), this.options.car);
     });
     this.ready = true;
     this.apply(true);
@@ -302,7 +302,9 @@ export class ChargingScene {
     if (plugged) {
       this.car.updateMatrixWorld(true);
       const model = this.car.getObjectByName('car_model');
-      const [end, ahead] = cableEnd(kind.connector).map((p) => model.localToWorld(new THREE.Vector3(...p)));
+      const [end, ahead] = this.ports[0]
+        .cableEnd(kind.connector)
+        .map((p) => model.localToWorld(new THREE.Vector3(...p)));
       const start = cableStart.map((p) => stand.localToWorld(new THREE.Vector3(...p)));
       const cable = this.buildCable(start, end, ahead.sub(end).normalize(), kind);
       this.charger.add(cable);

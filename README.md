@@ -21,6 +21,7 @@
 
 ## What it does
 
+- It draws your car: **Model Y (2025) or Model 3 (2024)**, picked in the card or found by itself.
 - When you plug in, the charge port door opens, the right connector goes in and light runs along the cable.
 - It draws the charger you are at: **Supercharger V4, V3 or V2, Wall Connector, Mobile Connector, or a third-party charger**. The card can work it out, or you can choose it yourself.
 - Not plugged in, it shows the car on its own. Drag to turn it, double-tap to go back.
@@ -32,7 +33,11 @@
 <img src="docs/images/chargers.jpg" alt="The same car at a Supercharger V3, a Wall Connector, a Mobile Connector and a third-party charger" width="760">
 </div>
 
-The car is a Model Y (2025) with European charge port and connectors (CCS2 and Type 2).
+<div align="center">
+<img src="docs/images/cars.jpg" alt="The two cars you can choose: Model Y (2025) on the left, Model 3 (2024) on the right" width="760">
+</div>
+
+Both cars are drawn with their standard wheels and the European charge port and connectors (CCS2 and Type 2).
 
 ## Install
 
@@ -46,7 +51,7 @@ The car is a Model Y (2025) with European charge port and connectors (CCS2 and T
 <summary>Without the Marketplace or HACS</summary>
 <br>
 
-Copy the three files in [`dist`](dist) to `<config>/www/tesla-charging-3d-card/`, then add `/local/tesla-charging-3d-card/tesla-charging-3d-card.js` as a **JavaScript module** in Settings → Dashboards → ⋮ → Resources. The three files must stay in the same folder.
+Copy the four files in [`dist`](dist) to `<config>/www/tesla-charging-3d-card/`, then add `/local/tesla-charging-3d-card/tesla-charging-3d-card.js` as a **JavaScript module** in Settings → Dashboards → ⋮ → Resources. The four files must stay in the same folder.
 
 </details>
 
@@ -65,6 +70,7 @@ With any other integration (TeslaMate over MQTT, Tesla Custom, your own template
 ```yaml
 type: custom:tesla-charging-3d-card
 name: Model Y
+model: model_y
 entities:
   charging_state: sensor.tesla_charging_state
   battery: sensor.tesla_battery
@@ -129,6 +135,7 @@ All of these are in the visual editor too.
 |---|---|---|
 | `name` | name of the car | Title of the card |
 | `device` | first car found | The car, when you have more than one |
+| `model` | `auto` | Car to draw: `model_y`, `model_3`. `auto` asks the integration and falls back to the Model Y |
 | `charger` | `auto` | `auto`, `supercharger_v4`, `supercharger_v3`, `supercharger_v2`, `wall_connector`, `mobile_connector`, `third_party` |
 | `supercharger_version` | `v4` | Version drawn when the charger is a Supercharger: `v4`, `v3`, `v2` |
 | `home_charger` | `wall_connector` | Charger drawn at home: `wall_connector`, `mobile_connector`, `third_party` |
@@ -142,7 +149,7 @@ All of these are in the visual editor too.
 | `show_stats` | `true` | Figures under the car |
 | `zoom` | `false` | Zoom with the wheel or two fingers |
 | `entities` | from the car | Entities chosen by hand, see above |
-| `model_url` | | Your own `.glb`, with the same node and material names as [`dist/car.glb`](dist) |
+| `model_url` | | Your own `.glb`, with the same node and material names as the ones in [`dist`](dist). `model` still says where the charge port is |
 
 The card speaks English and Italian, following the language of your Home Assistant profile. Other languages are welcome: they are one block of text in [`src/i18n.js`](src/i18n.js).
 
@@ -167,4 +174,4 @@ npm run build   # writes dist/
 
 [MIT](LICENSE) for the code and for the 3D models, all made for this project. It bundles [three.js](https://threejs.org), see [NOTICE.md](NOTICE.md).
 
-This is an independent project, not affiliated with or endorsed by Tesla, Inc. Tesla, Model Y, Supercharger and Wall Connector are trademarks of Tesla, Inc., used here only to say what the card shows.
+This is an independent project, not affiliated with or endorsed by Tesla, Inc. Tesla, Model Y, Model 3, Supercharger and Wall Connector are trademarks of Tesla, Inc., used here only to say what the card shows.

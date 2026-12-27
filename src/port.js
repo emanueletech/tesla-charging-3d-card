@@ -7,45 +7,106 @@ import {
   MeshStandardMaterial,
   SRGBColorSpace,
 } from 'three';
-/* outline of the charge port bay, taken from the car model */
-const B = [
-  [0.6533, -2.5341, 1.0745],
-  [0.6704, -2.5289, 1.0789],
-  [0.6893, -2.5253, 1.0807],
-  [0.7082, -2.5216, 1.0826],
-  [0.7271, -2.5177, 1.0844],
-  [0.746, -2.5137, 1.0862],
-  [0.7649, -2.5094, 1.088],
-  [0.7838, -2.5049, 1.0898],
-  [0.8027, -2.5, 1.0916],
-  [0.8216, -2.4949, 1.0934],
-  [0.8405, -2.4901, 1.0945],
-  [0.8595, -2.4857, 1.0945],
-  [0.8785, -2.4812, 1.0945],
-  [0.8863, -2.4898, 1.0807],
-  [0.8901, -2.5062, 1.0621],
-  [0.8939, -2.5244, 1.0435],
-  [0.8977, -2.5389, 1.0249],
-  [0.9013, -2.5467, 1.0062],
-  [0.9043, -2.5493, 0.9875],
-  [0.9065, -2.5498, 0.9687],
-  [0.9081, -2.5499, 0.9497],
-  [0.8993, -2.5571, 0.9411],
-  [0.8805, -2.5703, 0.9436],
-  [0.8619, -2.5821, 0.9475],
-  [0.8436, -2.5925, 0.9526],
-  [0.8258, -2.6009, 0.9592],
-  [0.8086, -2.6066, 0.9672],
-  [0.7923, -2.6084, 0.9769],
-  [0.7767, -2.6058, 0.9876],
-  [0.7613, -2.5991, 0.9989],
-  [0.746, -2.5897, 1.0101],
-  [0.7303, -2.5799, 1.0207],
-  [0.7145, -2.5699, 1.0312],
-  [0.6986, -2.5599, 1.0417],
-  [0.6828, -2.5505, 1.0521],
-  [0.6669, -2.5422, 1.0625],
-];
+/* The charge port bay of each car, in the coordinates of its model: outline of the door, middle of the
+   hinge, two points along the hinge (front to rear) and one point below it on the panel */
+const BAYS = {
+  model_y: {
+    outline: [
+      [0.6533, -2.5341, 1.0745],
+      [0.6704, -2.5289, 1.0789],
+      [0.6893, -2.5253, 1.0807],
+      [0.7082, -2.5216, 1.0826],
+      [0.7271, -2.5177, 1.0844],
+      [0.746, -2.5137, 1.0862],
+      [0.7649, -2.5094, 1.088],
+      [0.7838, -2.5049, 1.0898],
+      [0.8027, -2.5, 1.0916],
+      [0.8216, -2.4949, 1.0934],
+      [0.8405, -2.4901, 1.0945],
+      [0.8595, -2.4857, 1.0945],
+      [0.8785, -2.4812, 1.0945],
+      [0.8863, -2.4898, 1.0807],
+      [0.8901, -2.5062, 1.0621],
+      [0.8939, -2.5244, 1.0435],
+      [0.8977, -2.5389, 1.0249],
+      [0.9013, -2.5467, 1.0062],
+      [0.9043, -2.5493, 0.9875],
+      [0.9065, -2.5498, 0.9687],
+      [0.9081, -2.5499, 0.9497],
+      [0.8993, -2.5571, 0.9411],
+      [0.8805, -2.5703, 0.9436],
+      [0.8619, -2.5821, 0.9475],
+      [0.8436, -2.5925, 0.9526],
+      [0.8258, -2.6009, 0.9592],
+      [0.8086, -2.6066, 0.9672],
+      [0.7923, -2.6084, 0.9769],
+      [0.7767, -2.6058, 0.9876],
+      [0.7613, -2.5991, 0.9989],
+      [0.746, -2.5897, 1.0101],
+      [0.7303, -2.5799, 1.0207],
+      [0.7145, -2.5699, 1.0312],
+      [0.6986, -2.5599, 1.0417],
+      [0.6828, -2.5505, 1.0521],
+      [0.6669, -2.5422, 1.0625],
+    ],
+    origin: [0.7649, -2.5094, 1.088],
+    along: [
+      [0.6533, -2.5341, 1.0745],
+      [0.8785, -2.4812, 1.0945],
+    ],
+    low: [0.8993, -2.5571, 0.9411],
+  },
+  model_3: {
+    outline: [
+      [0.6359, -2.5721, 0.9332],
+      [0.6496, -2.5637, 0.9372],
+      [0.6657, -2.5628, 0.9372],
+      [0.6817, -2.5618, 0.9372],
+      [0.6977, -2.5607, 0.9372],
+      [0.7137, -2.5595, 0.9372],
+      [0.7297, -2.5581, 0.9372],
+      [0.7457, -2.5567, 0.9372],
+      [0.7618, -2.5551, 0.9372],
+      [0.7778, -2.5533, 0.9372],
+      [0.7938, -2.5519, 0.9368],
+      [0.8098, -2.5505, 0.9362],
+      [0.8258, -2.5485, 0.9356],
+      [0.8418, -2.5452, 0.935],
+      [0.8578, -2.5401, 0.9344],
+      [0.8738, -2.533, 0.9338],
+      [0.8787, -2.5351, 0.9243],
+      [0.8759, -2.5414, 0.9086],
+      [0.8731, -2.5476, 0.8928],
+      [0.87, -2.5541, 0.8771],
+      [0.8665, -2.5599, 0.8615],
+      [0.8625, -2.5613, 0.8459],
+      [0.8583, -2.5534, 0.8305],
+      [0.8539, -2.5449, 0.8151],
+      [0.8494, -2.5456, 0.7997],
+      [0.8355, -2.5551, 0.8021],
+      [0.8202, -2.565, 0.8069],
+      [0.8063, -2.575, 0.8148],
+      [0.7926, -2.5864, 0.8231],
+      [0.7789, -2.5987, 0.8314],
+      [0.7653, -2.6097, 0.8397],
+      [0.752, -2.617, 0.8488],
+      [0.7388, -2.6216, 0.8578],
+      [0.7256, -2.624, 0.8669],
+      [0.7124, -2.6242, 0.876],
+      [0.6992, -2.6224, 0.885],
+      [0.6862, -2.6177, 0.8944],
+      [0.6733, -2.6103, 0.9039],
+      [0.6604, -2.6007, 0.9133],
+      [0.6474, -2.5888, 0.9227],
+    ],
+    origin: [0.7623, -2.5688, 0.9454],
+    along: [
+      [0.7623, -2.5688, 0.9454],
+      [1.708, -2.2448, 0.9194],
+    ],
+    low: [0.792, -2.7348, -0.0403],
+  },
+};
 const addV = (a, b, k = 1) => a.map((x, i) => x + b[i] * k),
   sub = (a, b) => a.map((x, i) => x - b[i]),
   dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
@@ -54,13 +115,16 @@ const addV = (a, b, k = 1) => a.map((x, i) => x + b[i] * k),
     const l = Math.hypot(...a);
     return a.map((x) => x / l);
   };
-/* frame of the port panel: U towards the rear, V up, N outwards */
-const O = [0.7649, -2.5094, 1.088],
-  U = unit(sub([0.8785, -2.4812, 1.0945], [0.6533, -2.5341, 1.0745])),
-  g0 = sub([0.8993, -2.5571, 0.9411], O),
-  V = unit(addV(g0, U, -dot(g0, U)).map((x) => -x)),
+/* frame of the port being built: U towards the rear, V up, N outwards */
+let O, U, V, N;
+function useBay({ origin, along, low }) {
+  O = origin;
+  U = unit(sub(along[1], along[0]));
+  const down = sub(low, O);
+  V = unit(addV(down, U, -dot(down, U)).map((x) => -x));
   N = crossV(V, U).map((x) => -x);
-if (N[1] > 0) N.forEach((x, i) => (N[i] = -x));
+  if (N[1] > 0) N = N.map((x) => -x);
+}
 const P = (u, v, n) => addV(addV(addV(O, U, u), V, v), N, n),
   UV = (q) => {
     const d = sub(q, O);
@@ -368,7 +432,7 @@ const SWING = 1.76,
 const mat = (c, r, m = 0, al = {}) =>
   new MeshStandardMaterial({ color: c, roughness: r, metalness: m, side: 2, ...al });
 /* builds the whole port on a car model and returns its controls; null when the door is missing */
-export function mountPort(model) {
+export function mountPort(model, car) {
   const panelNode = model.getObjectByName('car_port_door');
   if (!panelNode) return null;
   const doorParts = panelNode.children.slice().map((part) => {
@@ -388,6 +452,13 @@ export function mountPort(model) {
     return { source: part, geometry };
   });
   if (!doorParts.length) return null;
+  const bayOf = BAYS[car] ?? BAYS.model_y;
+  useBay(bayOf);
+  // the door keeps moving after another car may have been built: hold on to this one's frame
+  const [origin, axis, up, outward] = [O, U, V, N];
+  const ends = Object.fromEntries(
+    Object.entries(ENDS).map(([type, points]) => [type, points.map((p) => P(...p))]),
+  );
   const G = new Group();
   G.name = 'charge port';
   model.add(G);
@@ -421,7 +492,7 @@ export function mountPort(model) {
   doorParts.forEach(({ source, geometry }) => {
     add(door, geometry, source.material).renderOrder = source.renderOrder;
   });
-  const rim = B.map(UV),
+  const rim = bayOf.outline.map(UV),
     centre = [rim.reduce((s, q) => s + q[0], 0) / rim.length, rim.reduce((s, q) => s + q[1], 0) / rim.length],
     shrink = (q, k, n) => [centre[0] + (q[0] - centre[0]) * k, centre[1] + (q[1] - centre[1]) * k, q[2] + n];
   add(
@@ -735,7 +806,7 @@ export function mountPort(model) {
     );
   /* door position: 0 closed, 1 open */
   const Q = hinge.quaternion,
-    ax = hinge.position.clone().set(...U);
+    ax = hinge.position.clone().set(...axis);
   let q = 0,
     goal = 0,
     swing = 0;
@@ -745,10 +816,10 @@ export function mountPort(model) {
     Q.setFromAxisAngle(ax, swing * controls.direction);
     hinge.position.set(
       ...addV(
-        O,
+        origin,
         addV(
-          N.map((x) => x * LIFT[1]),
-          V,
+          outward.map((x) => x * LIFT[1]),
+          up,
           LIFT[0],
         ),
         smooth(e, 0, 0.6),
@@ -760,6 +831,8 @@ export function mountPort(model) {
   };
   const controls = {
     group: G,
+    /* where the cable starts behind each handle: [position, point further along its direction] */
+    cableEnd: (type) => ends[type],
     direction: -1,
     plugged: false,
     /* cable meshes that appear together with the connector */
@@ -788,5 +861,3 @@ export function mountPort(model) {
   pose();
   return controls;
 }
-/* where the cable starts behind each handle: [position, point further along its direction], in car coordinates */
-export const cableEnd = (type) => ENDS[type].map((p) => P(...p));

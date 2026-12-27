@@ -6,10 +6,13 @@
     <title>Tesla Charging 3D for Home Assistant: live demo</title>
     <meta
       name="description"
-      content="Try the Tesla Charging 3D card for Home Assistant: pick a charger and a paint colour."
+      content="Try the Tesla Charging 3D card for Home Assistant: pick a car, a charger and a paint colour."
     />
     <meta property="og:title" content="Tesla Charging 3D for Home Assistant" />
-    <meta property="og:description" content="Pick a charger and a paint colour, drag to turn the car." />
+    <meta
+      property="og:description"
+      content="Pick a car, a charger and a paint colour, drag to turn the car."
+    />
     <meta
       property="og:image"
       content="https://emanueletech.github.io/tesla-charging-3d-card/docs/images/social.jpg"
@@ -90,6 +93,13 @@
     <div id="card"></div>
     <form id="options">
       <label
+        >Car
+        <select name="model">
+          <option value="model_y">Model Y (2025)</option>
+          <option value="model_3">Model 3 (2024)</option>
+        </select></label
+      >
+      <label
         >Charger
         <select name="charger">
           <option value="supercharger_v4">Supercharger V4</option>
@@ -141,7 +151,8 @@
         };
       };
       const config = () => ({
-        name: 'Model Y',
+        name: read().model === 'model_3' ? 'Model 3' : 'Model Y',
+        model: read().model,
         height: 420,
         charger: read().charger,
         always_show_charger: false,

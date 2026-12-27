@@ -11,6 +11,8 @@ export const CHARGER_TYPES = [
   'third_party',
 ];
 
+export const CAR_MODELS = ['model_y', 'model_3'];
+
 // role: [domain, translation keys in order of preference]
 const ROLES = {
   charging_state: ['sensor', ['charge_state_charging_state']],
@@ -34,6 +36,13 @@ const isVehicle = (entity) =>
 /** Device id of the first car added by one of the supported integrations. */
 export function findVehicle(hass) {
   return Object.values(hass.entities ?? {}).find(isVehicle)?.device_id;
+}
+
+/** The car to draw: the one in the card configuration, else what the integration says it is. */
+export function carModel(hass, config) {
+  if (CAR_MODELS.includes(config.model)) return config.model;
+  const device = hass?.devices?.[config.device ?? findVehicle(hass ?? {})];
+  return /model\s*3/i.test(device?.model ?? '') ? 'model_3' : 'model_y';
 }
 
 /** Entity id for each role: the ones in the card configuration win over the ones found on the device. */
