@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   carModel,
+  carTrim,
   detectCharger,
   findEntities,
   parseCharger,
@@ -129,4 +130,16 @@ test('the car model comes from the configuration, then from the device', () => {
   assert.equal(carModel(hass, { device: 'old' }), 'model_y');
   assert.equal(carModel({ entities: {} }, {}), 'model_y');
   assert.equal(carModel(undefined, {}), 'model_y');
+});
+
+test('the version comes from the configuration, then from the device, else it is the Premium', () => {
+  const hass = {
+    entities: fleet({}).entities,
+    devices: { car: { model: 'Model 3 Performance' }, other: { model: 'Model Y' }, old: { model: null } },
+  };
+  assert.equal(carTrim(hass, {}), 'performance');
+  assert.equal(carTrim(hass, { trim: 'auto', device: 'other' }), 'premium');
+  assert.equal(carTrim(hass, { trim: 'standard' }), 'standard');
+  assert.equal(carTrim(hass, { device: 'old' }), 'premium');
+  assert.equal(carTrim(undefined, {}), 'premium');
 });

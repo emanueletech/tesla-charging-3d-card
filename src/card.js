@@ -1,6 +1,8 @@
 import {
   CAR_MODELS,
+  CAR_TRIMS,
   carModel,
+  carTrim,
   CHARGER_TYPES,
   ENTITY_ROLES,
   findVehicle,
@@ -35,7 +37,15 @@ dt{font-size:12px;color:#a0a6b1}
 dd{margin:0;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 `;
-const CAR_FILES = { model_y: 'car.glb', model_3: 'model-3.glb' };
+const CAR_FILES = {
+  model_y: { standard: 'model-y-standard.glb', premium: 'car.glb', performance: 'model-y-performance.glb' },
+  model_3: {
+    standard: 'model-3-standard.glb',
+    premium: 'model-3.glb',
+    performance: 'model-3-performance.glb',
+  },
+};
+const carFile = (hass, config) => CAR_FILES[carModel(hass, config)][carTrim(hass, config)];
 const ACCENT = {
   supercharger_v4: '#ff6b72',
   supercharger_v3: '#ff6b72',
@@ -62,6 +72,9 @@ class TeslaCharging3dCard extends HTMLElement {
     }
     if (config.model && config.model !== 'auto' && !CAR_MODELS.includes(config.model)) {
       throw new Error(`model must be auto or one of: ${CAR_MODELS.join(', ')}`);
+    }
+    if (config.trim && config.trim !== 'auto' && !CAR_TRIMS.includes(config.trim)) {
+      throw new Error(`trim must be auto or one of: ${CAR_TRIMS.join(', ')}`);
     }
     if (config.supercharger_version && !['v2', 'v3', 'v4'].includes(config.supercharger_version)) {
       throw new Error('supercharger_version must be v4, v3 or v2');
@@ -154,7 +167,7 @@ class TeslaCharging3dCard extends HTMLElement {
       );
 
     // The car can change while the card is up: another choice, or a device that has just been loaded.
-    if (this.shown && this.shown !== carModel(hass, config)) this.stop();
+    if (this.shown && this.shown !== carFile(hass, config)) this.stop();
     if (this.isConnected && !this.failed) this.start();
 
     const plugged = data.status !== 'disconnected';
@@ -216,14 +229,14 @@ class TeslaCharging3dCard extends HTMLElement {
     if (this.scene || this.starting || !this._hass) return;
     const ticket = (this.starting = {});
     this.failed = false;
-    const car = (this.shown = carModel(this._hass, this.config));
+    const file = (this.shown = carFile(this._hass, this.config));
     try {
       const { ChargingScene } = await import(near('tesla-charging-3d-scene.js'));
       if (this.starting !== ticket) return;
       const { config, el } = this;
       const scene = (this.scene = new ChargingScene(el.view, {
-        car,
-        modelUrl: config.model_url ?? near(CAR_FILES[car]),
+        car: carModel(this._hass, config),
+        modelUrl: config.model_url ?? near(file),
         paint: config.paint?.map((value) => value / 255),
         plate: config.plate,
         zoom: config.zoom,
@@ -285,6 +298,7 @@ class TeslaCharging3dCardEditor extends HTMLElement {
         selector: { device: { filter: PLATFORMS.map((integration) => ({ integration })) } },
       },
       pick('model', ['auto', ...CAR_MODELS]),
+      pick('trim', ['auto', ...CAR_TRIMS]),
       pick('charger', ['auto', ...CHARGER_TYPES]),
       ...(automatic
         ? [
@@ -357,6 +371,7 @@ class TeslaCharging3dCardEditor extends HTMLElement {
 }
 const DEFAULTS = {
   model: 'auto',
+  trim: 'auto',
   charger: 'auto',
   supercharger_version: 'v4',
   home_charger: 'wall_connector',

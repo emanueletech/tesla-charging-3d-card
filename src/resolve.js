@@ -12,6 +12,7 @@ export const CHARGER_TYPES = [
 ];
 
 export const CAR_MODELS = ['model_y', 'model_3'];
+export const CAR_TRIMS = ['standard', 'premium', 'performance'];
 
 // role: [domain, translation keys in order of preference]
 const ROLES = {
@@ -43,6 +44,13 @@ export function carModel(hass, config) {
   if (CAR_MODELS.includes(config.model)) return config.model;
   const device = hass?.devices?.[config.device ?? findVehicle(hass ?? {})];
   return /model\s*3/i.test(device?.model ?? '') ? 'model_3' : 'model_y';
+}
+
+/** The version of that car. The integrations rarely tell, so `auto` mostly ends up on the Premium. */
+export function carTrim(hass, config) {
+  if (CAR_TRIMS.includes(config.trim)) return config.trim;
+  const device = hass?.devices?.[config.device ?? findVehicle(hass ?? {})];
+  return device?.model?.match(/standard|performance/i)?.[0].toLowerCase() ?? 'premium';
 }
 
 /** Entity id for each role: the ones in the card configuration win over the ones found on the device. */

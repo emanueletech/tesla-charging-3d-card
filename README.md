@@ -21,7 +21,7 @@
 
 ## What it does
 
-- It draws your car: **Model Y (2025) or Model 3 (2024)**, picked in the card or found by itself.
+- It draws your car: **Model Y (2025) or Model 3 (2024)**, picked in the card or found by itself, in the **Standard, Premium or Performance** version.
 - When you plug in, the charge port door opens, the right connector goes in and light runs along the cable.
 - It draws the charger you are at: **Supercharger V4, V3 or V2, Wall Connector, Mobile Connector, or a third-party charger**. The card can work it out, or you can choose it yourself.
 - Not plugged in, it shows the car on its own. Drag to turn it, double-tap to go back.
@@ -34,10 +34,10 @@
 </div>
 
 <div align="center">
-<img src="docs/images/cars.jpg" alt="The two cars you can choose: Model Y (2025) on the left, Model 3 (2024) on the right" width="760">
+<img src="docs/images/cars.jpg" alt="The six cars you can choose: Model Y (2025) in the top row and Model 3 (2024) below, each as Standard, Premium and Performance" width="760">
 </div>
 
-Both cars are drawn with their standard wheels and the European charge port and connectors (CCS2 and Type 2).
+Each version has its own body parts, lights and standard wheels. All of them have the European charge port and connectors (CCS2 and Type 2).
 
 ## Install
 
@@ -71,6 +71,7 @@ With any other integration (TeslaMate over MQTT, Tesla Custom, your own template
 type: custom:tesla-charging-3d-card
 name: Model Y
 model: model_y
+trim: premium
 entities:
   charging_state: sensor.tesla_charging_state
   battery: sensor.tesla_battery
@@ -136,6 +137,7 @@ All of these are in the visual editor too.
 | `name` | name of the car | Title of the card |
 | `device` | first car found | The car, when you have more than one |
 | `model` | `auto` | Car to draw: `model_y`, `model_3`. `auto` asks the integration and falls back to the Model Y |
+| `trim` | `auto` | Version of the car: `standard`, `premium`, `performance`. `auto` is the Premium, unless the integration names another version |
 | `charger` | `auto` | `auto`, `supercharger_v4`, `supercharger_v3`, `supercharger_v2`, `wall_connector`, `mobile_connector`, `third_party` |
 | `supercharger_version` | `v4` | Version drawn when the charger is a Supercharger: `v4`, `v3`, `v2` |
 | `home_charger` | `wall_connector` | Charger drawn at home: `wall_connector`, `mobile_connector`, `third_party` |

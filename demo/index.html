@@ -100,6 +100,14 @@
         </select></label
       >
       <label
+        >Version
+        <select name="trim">
+          <option value="standard">Standard</option>
+          <option value="premium" selected>Premium</option>
+          <option value="performance">Performance</option>
+        </select></label
+      >
+      <label
         >Charger
         <select name="charger">
           <option value="supercharger_v4">Supercharger V4</option>
@@ -153,6 +161,7 @@
       const config = () => ({
         name: read().model === 'model_3' ? 'Model 3' : 'Model Y',
         model: read().model,
+        trim: read().trim,
         height: 420,
         charger: read().charger,
         always_show_charger: false,
