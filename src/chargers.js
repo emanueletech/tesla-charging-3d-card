@@ -129,7 +129,7 @@ function skirt(z1, k) {
     p.flatMap((_, i) => (i % 3 ? [] : [0.02, 0.5])),
   );
 }
-/* constant-section solid: 2D outline from z0 to z1, chamfered at the front */
+/* constant-section solid: 2D outline from z0 to z1, chamfered at the front, closed at both ends */
 function prism(P, z0, z1, sm) {
   const n = P.length,
     cx = P.reduce((a, q) => a + q[0], 0) / n,
@@ -158,6 +158,9 @@ function prism(P, z0, z1, sm) {
   const c = p.length / 3;
   p.push(cx, cy, z1);
   for (let i = 0; i < n; i++) ix.push(4 * n + i, 4 * n + ((i + 1) % n), c);
+  an(0, z0);
+  p.push(cx, cy, z0);
+  for (let i = 0; i < n; i++) ix.push(c + 1 + ((i + 1) % n), c + 1 + i, c + 1 + n);
   return buildGeometry(p, ix);
 }
 const roundedRect = (w, y0, y1, r) => {
