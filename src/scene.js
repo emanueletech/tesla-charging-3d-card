@@ -43,6 +43,25 @@ function canvasTexture(width, height, draw) {
 
 const EU_COUNTRIES = 'A B BG CY CZ D DK E EST F FIN GR H HR I IRL L LT LV M NL P PL RO S SK SLO'.split(' ');
 
+/* Light that the rear bar throws on the grey panel under it: full at the top, fading downwards and at the ends. */
+function glowTexture() {
+  return canvasTexture(256, 128, (ctx) => {
+    const down = ctx.createLinearGradient(0, 0, 0, 128);
+    down.addColorStop(0, '#fff');
+    down.addColorStop(0.22, '#d8d8d8');
+    down.addColorStop(0.42, '#6a6a6a');
+    down.addColorStop(0.68, '#1c1c1c');
+    down.addColorStop(1, '#000');
+    ctx.fillStyle = down;
+    ctx.fillRect(0, 0, 256, 128);
+    const ends = ctx.createLinearGradient(215, 0, 256, 0);
+    ends.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    ends.addColorStop(1, '#000');
+    ctx.fillStyle = ends;
+    ctx.fillRect(215, 0, 41, 128);
+  });
+}
+
 /* European plate, blank unless the owner writes something on it. The country goes on the left blue band. */
 function plateTexture(text, country, width) {
   const h = Math.round((1024 * 0.11) / width);
@@ -256,6 +275,10 @@ export class ChargingScene {
     const { name } = material;
     if (/glass|gloss|handle/.test(name)) material.envMapIntensity = 0.55;
     if (PLATE_WIDTHS[name]) material.map = this.plateMap(name);
+    if (name === 'car_tail_panel') {
+      material.emissive.setRGB(0.8, 0, 0.004);
+      material.emissiveMap = glowTexture();
+    }
     if (name === 'car_paint' && this.options.paint)
       material.color.setRGB(...this.options.paint, THREE.SRGBColorSpace);
     if (/wordmark|chrome|light|tail_red/.test(name)) {
