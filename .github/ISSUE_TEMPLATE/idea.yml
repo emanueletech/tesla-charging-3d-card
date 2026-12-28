@@ -1,0 +1,15 @@
+name: An idea
+description: A car, a charger, an option or a language you would like the card to have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the card to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: Your car, your charger, how you use the dashboard. A photo or a screenshot helps too.
